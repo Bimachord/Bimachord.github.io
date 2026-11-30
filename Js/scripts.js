@@ -264,3 +264,47 @@ function goToInput() {
       input.focus(); // Fokus langsung ke input
     }
   }
+
+/* ------------------ ZOOM CHORD & LIRIK ------------------ */
+(function () {
+  const ZOOM_KEY = 'bimachord_chord_zoom_v2';
+  const ZOOM_MIN = 11;
+  const ZOOM_MAX = 22;
+  const ZOOM_DEFAULT = 11;
+
+  function bacaZoom() {
+    try {
+      const saved = parseInt(localStorage.getItem(ZOOM_KEY), 10);
+      if (Number.isFinite(saved)) return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, saved));
+    } catch (e) {}
+    return ZOOM_DEFAULT;
+  }
+
+  function simpanZoom(ukuran) {
+    try { localStorage.setItem(ZOOM_KEY, String(ukuran)); } catch (e) {}
+  }
+
+  function terapkanZoom(ukuran) {
+    const container = document.getElementById('chordContainer');
+    if (!container) return;
+    const aman = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, ukuran));
+    container.style.setProperty('--chord-font-size', aman + 'px');
+    const label = document.getElementById('chord-zoom-level');
+    if (label) label.textContent = aman + 'px';
+    simpanZoom(aman);
+  }
+
+  window.zoomChord = function (arah) {
+    terapkanZoom(bacaZoom() + arah);
+  };
+
+  function initZoom() {
+    terapkanZoom(bacaZoom());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initZoom);
+  } else {
+    initZoom();
+  }
+})();

@@ -51,6 +51,10 @@ nav.bg-gray-900.border-b { backdrop-filter: blur(14px); background: rgba(11,15,1
 .premium-card { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)), var(--bg-card) !important; border: 1px solid var(--line-soft) !important; border-radius: 1.25rem !important; }
 .premium-title { letter-spacing: -0.02em; }
 .chord { border-radius: .375rem; padding: 0 .2rem; }
+/* ukuran chord & lirik bisa diatur lewat tombol Zoom - / Zoom + */
+#chordContainer { --chord-font-size: 11px; }
+#chordContainer pre { font-size: var(--chord-font-size) !important; line-height: 1.55 !important; }
+#chordContainer .chord { font-size: inherit; }
 /* inputs */
 input[type="text"], input[type="search"], textarea, select {
   background: rgba(255,255,255,.03) !important;
