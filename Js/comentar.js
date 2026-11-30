@@ -36,6 +36,72 @@ function createSafeElement(tag, className, text) {
 }
 
 // ///////////////////////////////////////////////////////////////////////////
+// NOTIFIKASI BALASAN KOMENTAR (in-app + browser notification saat tab aktif)
+// ///////////////////////////////////////////////////////////////////////////
+function emailNotificationKey(email) {
+  return (email || '').toLowerCase().replace(/[.$#[\]/]/g, '_');
+}
+
+function requestCommentNotificationPermission() {
+  if (!('Notification' in window)) {
+    alert('Browser ini belum mendukung notifikasi.');
+    return;
+  }
+  Notification.requestPermission().then(permission => {
+    if (permission === 'granted') showCommentToast('Notifikasi balasan diaktifkan.');
+    else showCommentToast('Notifikasi tidak diizinkan.');
+  });
+}
+
+function showCommentToast(message) {
+  let toast = document.getElementById('comment-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'comment-toast';
+    toast.className = 'fixed bottom-24 right-4 z-[60] max-w-xs px-4 py-3 rounded-xl bg-gray-900 text-white text-sm shadow-2xl ring-1 ring-green-400/30 hidden';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 4000);
+}
+
+function showBrowserNotification(data) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const n = new Notification('Balasan komentar Bimachord', {
+    body: `${data.from || 'Seseorang'} membalas komentar Anda: ${data.text || ''}`,
+    icon: '/icon/android-icon-192x192.png',
+    tag: 'bimachord-reply-' + (data.replyId || Date.now())
+  });
+  n.onclick = () => { window.focus(); n.close(); };
+}
+
+function initReplyNotifications() {
+  firebase.auth().onAuthStateChanged(user => {
+    const badge = document.getElementById('notification-badge');
+    if (!user || !badge) return;
+    const key = emailNotificationKey(user.email);
+    const inboxRef = database.ref(`notificationInbox/${key}`);
+    let initialized = false;
+
+    inboxRef.on('child_added', snap => {
+      const data = snap.val() || {};
+      if (!initialized) { initialized = true; return; }
+      if (data.read) return;
+      showBrowserNotification(data);
+      showCommentToast(`${data.from || 'Seseorang'} membalas komentar Anda`);
+      inboxRef.child(snap.key).update({ read: true });
+      badge.classList.remove('hidden');
+    });
+
+    inboxRef.on('value', snap => {
+      let unread = 0;
+      snap.forEach(child => { if (!(child.val() || {}).read) unread++; });
+      badge.classList.toggle('hidden', unread === 0);
+    });
+  });
+}
+// ///////////////////////////////////////////////////////////////////////////
 // MAIN LOGIC FUNCTIONS (LOGIC TIDAK BERUBAH)
 // ///////////////////////////////////////////////////////////////////////////
 
@@ -147,6 +213,25 @@ function submitReply(event, commentId) {
      const repliesRef = commentsRef.child(commentId).child('replies').push();
      repliesRef.set(replyData).then(() => {
        document.getElementById(`reply-input-${commentId}`).value = '';
+
+       // Notifikasi balasan untuk penulis komentar utama
+       commentsRef.child(commentId).once('value').then((parentSnap) => {
+         const parent = parentSnap.val() || {};
+         const recipientEmail = (parent.username || '').toLowerCase();
+         const senderEmail = (user.email || '').toLowerCase();
+         if (recipientEmail && recipientEmail !== senderEmail) {
+           const recipientKey = recipientEmail.replace(/[.$#[\]/]/g, '_');
+           database.ref(`notificationInbox/${recipientKey}`).push({
+             type: 'reply',
+             from: user.email,
+             text: reply,
+             commentId: commentId,
+             replyId: repliesRef.key,
+             timestamp: new Date().toISOString(),
+             read: false
+           });
+         }
+       });
        
        // Tingkatkan counter agar balasan baru otomatis tampil (jika kita ingin balasan baru tetap muncul di akhir)
        window.replyPageCounters[commentId] = (window.replyPageCounters[commentId] || window.replyDisplayLimit) + 1;
@@ -170,210 +255,156 @@ function loadMoreReplies(commentId) {
 // RENDERING AND DISPLAY
 // ///////////////////////////////////////////////////////////////////////////
 
-// Ambil balasan (DENGAN PAGINATION DAN URUTAN TERTUA DI ATAS)
+// Ambil balasan (PAGINATION + TAMPILAN FB-LIKE)
 function fetchReplies(commentId, isLoadMore = false) {
     const repliesContainer = document.getElementById(`replies-container-${commentId}`);
-    
-    if (!window.replyPageCounters[commentId] && !isLoadMore) {
-        window.replyPageCounters[commentId] = window.replyDisplayLimit;
-    }
+    if (!repliesContainer) return;
+
+    if (!window.replyPageCounters[commentId] && !isLoadMore) window.replyPageCounters[commentId] = window.replyDisplayLimit;
     const currentLimit = window.replyPageCounters[commentId];
 
     commentsRef.child(commentId).child('replies').on('value', (snapshot) => {
         repliesContainer.innerHTML = '';
-        
+
         const allReplies = [];
-        snapshot.forEach((childSnapshot) => {
-             // CUKUP PUSH SAJA. Data dari Firebase akan berurutan berdasarkan waktu push (tertua di atas)
-             // Jika ingin mengurutkan berdasarkan timestamp secara eksplisit:
-             // allReplies.push({ key: childSnapshot.key, ...childSnapshot.val(), timestamp: new Date(childSnapshot.val().timestamp).getTime() });
-             allReplies.push({ key: childSnapshot.key, ...childSnapshot.val() });
-        });
-        
-        // JIKA INGIN URUTAN TERTUA DI ATAS, KITA TIDAK PERLU REVERSE() atau UNSHIFT.
-        // CUKUP SORTING BERDASARKAN TIMESTAMP (waktu terlama -> waktu terbaru)
+        snapshot.forEach(childSnapshot => allReplies.push({ key: childSnapshot.key, ...childSnapshot.val() }));
         allReplies.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
 
         const totalReplies = allReplies.length;
-        
-        // Tentukan Balasan mana yang akan ditampilkan (karena urutan tertua di atas, kita ambil slice dari akhir)
         const startIndex = Math.max(0, totalReplies - currentLimit);
         const repliesToDisplay = allReplies.slice(startIndex, totalReplies);
-        
-        
-        // 1. Render balasan yang ditampilkan
-        repliesToDisplay.forEach((reply) => {
-            const user = firebase.auth().currentUser;
-            const liked = user && reply.usersLiked && reply.usersLiked[user.uid];
+        const currentUser = firebase.auth().currentUser;
 
-            const replyElement = createSafeElement('div', 'flex mb-3 items-start min-w-0'); 
-            
-            // Ikon Pengguna Balasan
-            const avatar = document.createElement('div');
-            avatar.className = 'w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs text-green-400 font-bold flex-shrink-0';
-            avatar.innerHTML = `<i class="fas fa-user-circle"></i>`;
-            replyElement.appendChild(avatar);
+        repliesToDisplay.forEach(reply => {
+            const liked = currentUser && reply.usersLiked && reply.usersLiked[currentUser.uid];
+            const row = createSafeElement('div', 'flex items-start gap-2.5 mb-3');
 
-            const content = document.createElement('div');
-            content.className = 'ml-3 p-3 bg-gray-700 rounded-xl flex-grow min-w-0';
+            const avatar = createSafeElement('div', 'w-8 h-8 rounded-full bg-gradient-to-br from-green-500/30 to-green-700/20 ring-1 ring-green-400/30 flex items-center justify-center text-green-300 text-xs font-bold shrink-0');
+            avatar.textContent = (reply.username || '?').charAt(0).toUpperCase();
+            row.appendChild(avatar);
 
-            // Header Balasan
-            const header = createSafeElement('div', 'flex items-center justify-between mb-1 gap-2');
-            const username = createSafeElement('strong', 'text-green-400 text-sm font-semibold mr-2 min-w-0 break-words', reply.username);
-            header.appendChild(username);
-            
+            const bubbleWrap = createSafeElement('div', 'flex-grow min-w-0');
+            const bubble = createSafeElement('div', 'bg-gray-700/70 rounded-2xl rounded-tl-sm px-3 py-2 ring-1 ring-white/5');
+            bubble.appendChild(createSafeElement('p', 'text-green-300 text-xs font-semibold mb-1 break-words', reply.username));
+            bubble.appendChild(createSafeElement('p', 'text-gray-100 text-sm leading-relaxed break-words', reply.comment));
+
+            const meta = createSafeElement('div', 'flex items-center gap-3 mt-1.5');
+            meta.appendChild(createSafeElement('span', 'text-gray-500 text-[11px]', new Date(reply.timestamp).toLocaleString()));
+
             const likeBtn = document.createElement('button');
-            const likedClass = liked ? 'text-green-400' : 'text-gray-400 hover:text-green-300';
-            likeBtn.className = `text-xs ${likedClass} transition-colors duration-150`;
-            likeBtn.innerHTML = '<i class="fa fa-thumbs-up mr-1"></i>';
-            likeBtn.appendChild(document.createTextNode(' ' + (reply.likes || 0)));
+            likeBtn.className = `text-[11px] font-semibold flex items-center gap-1 ${liked ? 'text-green-400' : 'text-gray-400 hover:text-green-300'}`;
+            likeBtn.innerHTML = `<i class="${liked ? 'fas' : 'far'} fa-thumbs-up"></i>`;
+            likeBtn.appendChild(document.createTextNode(` ${reply.likes || 0}`));
             likeBtn.onclick = () => handleLike(reply.key, true, commentId);
-            header.appendChild(likeBtn);
+            meta.appendChild(likeBtn);
 
-            // Konten Balasan
-            content.appendChild(header);
-            content.appendChild(createSafeElement('p', 'text-gray-200 text-sm mt-0 break-words', reply.comment));
-
-            // Footer Mini Balasan (Waktu + Tombol Balas Jenjang)
-            const miniFooter = createSafeElement('div', 'flex items-center space-x-3 mt-1');
-            miniFooter.appendChild(createSafeElement('small', 'text-gray-400 text-xs', new Date(reply.timestamp).toLocaleString()));
-            
-            const nestedReplyBtn = document.createElement('button');
-            nestedReplyBtn.className = 'text-green-400 text-xs font-semibold hover:text-green-300 transition-colors';
-            nestedReplyBtn.textContent = 'Balas';
-            nestedReplyBtn.onclick = () => {
+            const replyBtn = document.createElement('button');
+            replyBtn.className = 'text-[11px] font-semibold text-gray-400 hover:text-green-300';
+            replyBtn.textContent = 'Balas';
+            replyBtn.onclick = () => {
                 document.getElementById(`replies-container-${commentId}`).classList.add('hidden');
                 document.getElementById(`reply-form-${commentId}`).classList.remove('hidden');
                 document.getElementById(`reply-input-${commentId}`).focus();
             };
-            miniFooter.appendChild(nestedReplyBtn);
-            
-            content.appendChild(miniFooter);
-            replyElement.appendChild(content);
+            meta.appendChild(replyBtn);
 
-            repliesContainer.appendChild(replyElement);
+            bubble.appendChild(meta);
+            bubbleWrap.appendChild(bubble);
+            row.appendChild(bubbleWrap);
+            repliesContainer.appendChild(row);
         });
 
-        // 2. Render tombol 'Tampilkan Lebih Banyak' jika ada balasan yang tersembunyi
         if (totalReplies > currentLimit) {
             const remaining = totalReplies - currentLimit;
             const loadMoreBtn = document.createElement('button');
-            loadMoreBtn.className = 'text-green-400 text-sm font-semibold hover:text-green-300 transition-colors mt-2 p-2 rounded-md';
-            loadMoreBtn.innerHTML = `<i class="fas fa-sync-alt mr-2"></i> Tampilkan ${Math.min(remaining, window.replyDisplayLimit)} balasan sebelumnya`; // Mengganti 'lainnya' menjadi 'sebelumnya'
+            loadMoreBtn.className = 'w-full mb-3 text-green-400 text-sm font-semibold hover:text-green-300 py-2';
+            loadMoreBtn.innerHTML = `<i class="fas fa-chevron-up mr-2"></i> Tampilkan ${Math.min(remaining, window.replyDisplayLimit)} balasan sebelumnya`;
             loadMoreBtn.onclick = () => loadMoreReplies(commentId);
-            // Tombol Tampilkan Lebih Banyak harus diletakkan sebelum balasan jika urutan tertua di atas
-            repliesContainer.prepend(loadMoreBtn); 
+            repliesContainer.prepend(loadMoreBtn);
         }
     });
 }
-
-// Render komentar utama (LOGIC TIDAK BERUBAH)
+// Render komentar utama (TAMPILAN FB-LIKE)
 function renderComment(comment) {
-   const user = firebase.auth().currentUser;
-   const liked = user && comment.usersLiked && comment.usersLiked[user.uid];
-   
-   // Hitung jumlah balasan
-   const replyCount = comment.replies ? Object.keys(comment.replies).length : 0;
-   
-   // -- TAMPILAN KOMEN UTAMA --
-   const commentElement = createSafeElement('div', 'bg-gray-800 p-5 rounded-xl shadow-2xl mb-4 border border-gray-700 hover:border-green-500 transition duration-300');
-   commentElement.id = `comment-${comment.key}`;
+    const currentUser = firebase.auth().currentUser;
+    const liked = currentUser && comment.usersLiked && comment.usersLiked[currentUser.uid];
+    const replyCount = comment.replies ? Object.keys(comment.replies).length : 0;
 
-   const body = createSafeElement('div', 'space-y-3'); 
-   
-   // 1. Username + Icon (teks di-render aman, bukan innerHTML)
-   const usernameElement = document.createElement('h6');
-   usernameElement.className = 'text-sm font-bold text-green-400 mb-1 flex items-center';
-   const userIcon = document.createElement('i');
-   userIcon.className = 'fas fa-user-circle mr-2 text-green-400';
-   usernameElement.appendChild(userIcon);
-   usernameElement.appendChild(document.createTextNode(' ' + comment.username));
-   body.appendChild(usernameElement);
-   
-   // Konten Komentar
-   body.appendChild(createSafeElement('p', 'text-gray-200 text-base leading-relaxed break-words', comment.comment));
+    const card = createSafeElement('div', 'fb-comment-card bg-gray-800/60 rounded-2xl p-4 mb-3 ring-1 ring-white/5 hover:ring-green-400/20 transition');
+    card.id = `comment-${comment.key}`;
 
-   // -- FOOTER (LIKE, REPLY, TIME) --
-   const footer = createSafeElement('div', 'flex flex-col pt-3 border-t border-gray-700 mt-3');
+    const head = createSafeElement('div', 'flex items-start gap-3');
+    const avatar = createSafeElement('div', 'w-10 h-10 rounded-full bg-gradient-to-br from-green-500/30 to-green-700/20 ring-1 ring-green-400/30 flex items-center justify-center text-green-300 font-bold shrink-0');
+    avatar.textContent = (comment.username || '?').charAt(0).toUpperCase();
+    head.appendChild(avatar);
 
-   // Waktu
-   const timeElement = document.createElement('small');
-   timeElement.className = 'text-gray-400 text-xs flex items-center mb-2';
-   timeElement.innerHTML = `<i class="far fa-clock mr-1"></i> ${new Date(comment.timestamp).toLocaleString()}`;
-   footer.appendChild(timeElement);
-   
-   // Tombol Group
-   const btnGroup = createSafeElement('div', 'flex space-x-3');
-   
-   
-   // 1. Tombol Like
-   const likeBtn = document.createElement('button');
-   const likeClass = liked ? 'bg-green-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600';
-   likeBtn.className = `flex items-center px-3 py-1 text-sm font-semibold rounded-full transition-colors duration-200 ${likeClass}`;
-   likeBtn.innerHTML = '<i class="fa fa-thumbs-up mr-2"></i>';
-   likeBtn.appendChild(document.createTextNode(' ' + (comment.likes || 0)));
-   likeBtn.onclick = () => handleLike(comment.key, false);
+    const headMain = createSafeElement('div', 'flex-grow min-w-0');
+    const nameRow = createSafeElement('div', 'flex items-center justify-between gap-2');
+    nameRow.appendChild(createSafeElement('p', 'text-sm font-semibold text-gray-100 truncate', comment.username));
+    nameRow.appendChild(createSafeElement('span', 'text-[11px] text-gray-500 shrink-0', new Date(comment.timestamp).toLocaleString()));
+    headMain.appendChild(nameRow);
+    headMain.appendChild(createSafeElement('p', 'text-sm text-gray-200 leading-relaxed mt-1 break-words', comment.comment));
 
-   // 2. Tombol Reply
-   const replyBtn = document.createElement('button');
-   replyBtn.className = 'flex items-center bg-gray-700 text-gray-300 hover:bg-gray-600 px-3 py-1 text-sm font-semibold rounded-full transition-colors duration-200';
-   replyBtn.innerHTML = `<i class="fa fa-reply mr-2"></i>`;
-   replyBtn.onclick = () => toggleReplies(comment.key);
+    const actions = createSafeElement('div', 'flex items-center gap-1 mt-3 border-t border-white/5 pt-2');
+    const likeBtn = document.createElement('button');
+    likeBtn.className = `fb-action flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold ${liked ? 'text-green-400 bg-green-500/10' : 'text-gray-400 hover:bg-white/5 hover:text-green-300'}`;
+    likeBtn.innerHTML = `<i class="${liked ? 'fas' : 'far'} fa-thumbs-up text-sm"></i>`;
+    likeBtn.appendChild(createSafeElement('span', '', String(comment.likes || 0)));
+    likeBtn.title = 'Suka';
+    likeBtn.onclick = () => handleLike(comment.key, false);
+    actions.appendChild(likeBtn);
 
-   // 3. Badge Jumlah Balasan
-// Badge Jumlah Balasan + Fungsi Reply
-   const replyBadge = document.createElement('span');
-   replyBadge.className = 'bg-purple-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center ml-2 cursor-pointer';
-   replyBadge.innerHTML = `<i class="fas fa-comment-dots mr-2"></i> ${replyCount}`;
-   replyBadge.title = `${replyCount}`;
-   replyBadge.onclick = () => toggleReplies(comment.key);
+    const replyBtn = document.createElement('button');
+    replyBtn.className = 'fb-action flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-gray-400 hover:bg-white/5 hover:text-green-300';
+    replyBtn.innerHTML = `<i class="far fa-comment text-sm"></i><span>Balas</span>`;
+    replyBtn.onclick = () => toggleReplies(comment.key);
+    actions.appendChild(replyBtn);
 
+    if (replyCount > 0) {
+      const countBtn = document.createElement('button');
+      countBtn.className = 'text-[11px] text-gray-400 hover:text-green-300 px-2 py-2';
+      countBtn.textContent = `${replyCount} balasan`;
+      countBtn.onclick = () => toggleReplies(comment.key);
+      actions.appendChild(countBtn);
+    }
+    headMain.appendChild(actions);
+    head.appendChild(headMain);
+    card.appendChild(head);
 
-   btnGroup.appendChild(likeBtn);
-   btnGroup.appendChild(replyBtn);
-   
-   if (replyCount > 0) {
-       btnGroup.appendChild(replyBadge);
-   }
+    const repliesContainer = document.createElement('div');
+    repliesContainer.id = `replies-container-${comment.key}`;
+    repliesContainer.className = 'mt-3 ml-12 pl-3 border-l-2 border-green-500/30 hidden';
+    card.appendChild(repliesContainer);
 
-   footer.appendChild(btnGroup);
-   body.appendChild(footer);
+    const replyForm = document.createElement('form');
+    replyForm.id = `reply-form-${comment.key}`;
+    replyForm.className = 'mt-3 ml-12 hidden';
+    replyForm.onsubmit = (e) => submitReply(e, comment.key);
 
-   // Container balasan
-   const repliesContainer = document.createElement('div');
-   repliesContainer.id = `replies-container-${comment.key}`;
-   repliesContainer.className = 'mt-4 pl-4 border-l-4 border-green-500 hidden';
-   body.appendChild(repliesContainer);
+    const inputRow = createSafeElement('div', 'flex items-start gap-2');
+    const miniAvatar = createSafeElement('div', 'w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-green-300 text-xs font-bold shrink-0');
+    miniAvatar.textContent = (currentUser && currentUser.email ? currentUser.email : '?').charAt(0).toUpperCase();
+    inputRow.appendChild(miniAvatar);
 
-   // Form balasan
-   const replyForm = document.createElement('form');
-   replyForm.id = `reply-form-${comment.key}`;
-   replyForm.className = 'mt-4 pt-3 border-t border-gray-700 hidden'; 
-   replyForm.onsubmit = (e) => submitReply(e, comment.key);
+    const textareaWrap = createSafeElement('div', 'flex-grow min-w-0 bg-gray-700/70 rounded-2xl px-3 py-2');
+    const textarea = document.createElement('textarea');
+    textarea.id = `reply-input-${comment.key}`;
+    textarea.className = 'w-full bg-transparent text-sm text-white placeholder-gray-400 resize-none outline-none';
+    textarea.rows = 1;
+    textarea.placeholder = `Balas ${comment.username}...`;
+    textareaWrap.appendChild(textarea);
+    inputRow.appendChild(textareaWrap);
 
-   const textareaDiv = createSafeElement('div', 'mb-2'); 
-   const textarea = document.createElement('textarea');
-   textarea.id = `reply-input-${comment.key}`;
-   textarea.className = 'w-full p-3 text-sm border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500'; 
-   textarea.rows = 2;
-   textarea.placeholder = 'Tulis balasan Anda di sini...'; 
-   textareaDiv.appendChild(textarea);
+    const sendBtn = createSafeElement('button', 'w-9 h-9 rounded-full bg-green-600 hover:bg-green-500 text-white flex items-center justify-center shrink-0 transition', '');
+    sendBtn.type = 'submit';
+    sendBtn.title = 'Kirim balasan';
+    sendBtn.innerHTML = '<i class="fas fa-paper-plane text-sm"></i>';
+    inputRow.appendChild(sendBtn);
 
-   const sendBtn = createSafeElement('button', 'bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 text-sm rounded-lg transition duration-200 float-right', 'Kirim Balasan'); 
-   sendBtn.type = 'submit';
-
-   replyForm.appendChild(textareaDiv);
-   replyForm.appendChild(sendBtn);
-
-   const clearDiv = createSafeElement('div', 'clearfix');
-   replyForm.appendChild(clearDiv);
-
-   body.appendChild(replyForm);
-   commentElement.appendChild(body);
-
-   return commentElement;
+    replyForm.appendChild(inputRow);
+    card.appendChild(replyForm);
+    return card;
 }
-
 // Ambil komentar (LOGIC TIDAK BERUBAH)
 function fetchComments() {
    commentsRef.on('value', (snapshot) => {
@@ -418,4 +449,4 @@ function showAllComments() {
    readMoreBtn.style.display = 'none';
 }
 
-window.onload = () => fetchComments();
+window.onload = () => { fetchComments(); initReplyNotifications(); };
