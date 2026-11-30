@@ -2,8 +2,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const myList = document.getElementById('myList');
     const myInput = document.getElementById('myInput');
 
+    if (!myList || !myInput) return;
+
     // 1. Styling UI
-    myList.className = 'absolute z-10 w-full mt-1 bg-gray-700 border border-blue-500 rounded-lg shadow-2xl max-h-80 overflow-y-auto';
+    myList.className = 'absolute z-10 w-full mt-1 bg-gray-700 border border-green-500 rounded-lg shadow-2xl max-h-80 overflow-y-auto';
     myList.style.display = 'none';
 
     // 2. Data Master (Statis)
@@ -35,8 +37,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         dataToRender.forEach(function (item) {
             const listItem = document.createElement('li');
-            listItem.className = 'px-4 py-2 text-white cursor-pointer hover:bg-blue-600 transition duration-150 flex items-center space-x-3 border-b border-gray-600 last:border-b-0';
-            listItem.innerHTML = `<i class="fas fa-music text-amber-400"></i> <span>${item.name}</span>`;
+            listItem.className = 'px-4 py-2 text-white cursor-pointer hover:bg-green-600 transition duration-150 flex items-center space-x-3 border-b border-gray-600 last:border-b-0';
+            const iconItem = document.createElement('i');
+            iconItem.className = 'fas fa-music text-amber-400';
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = item.name;
+            listItem.appendChild(iconItem);
+            listItem.appendChild(nameSpan);
             
             // INI KUNCINYA: Event klik dipasang langsung saat elemen dibuat
             listItem.addEventListener('mousedown', function () {
@@ -49,20 +56,6 @@ document.addEventListener('DOMContentLoaded', function () {
         myList.style.display = 'block';
     }
 
-    // 4. Ambil data dari API Laravel
-    fetch('https://backend-bimachord.vercel.app/api/songs')
-        .then(response => response.json())
-        .then(result => {
-            if (result.status === 'success') {
-                const apiNames = result.data.map(song => ({
-                    name: song.title,
-                    page: "lirik.html?slug=" + song.slug
-                }));
-                names = [...names, ...apiNames]; // Gabung data
-                console.log("Bimachord API Synced!");
-            }
-        })
-        .catch(err => console.error("API Offline:", err));
 
     // 5. Logika Pencarian
     myInput.addEventListener('input', function() {
@@ -132,6 +125,8 @@ async function loadLinkKomponen() {
     const res = await fetch('/components/lirik.html');
     const html = await res.text();
     const container = document.getElementById('link-komponen');
+
+    if (!container) return;
     container.innerHTML = html;
 
     // 2. Ambil semua elemen tautan (a) di dalam #all-links
@@ -236,12 +231,15 @@ loadBottomBarKomponen();
   // Cek status login dari localStorage
   document.addEventListener('DOMContentLoaded', function () {
     const logoutItem = document.getElementById('logout-nav-item');
+    const logoutItemMobile = document.getElementById('logout-nav-item-mobile');
     const token = localStorage.getItem('login_token');
 
     if (token) {
       logoutItem.style.display = 'block';
+      if (logoutItemMobile) logoutItemMobile.style.display = 'block';
     } else {
       logoutItem.style.display = 'none';
+      if (logoutItemMobile) logoutItemMobile.style.display = 'none';
     }
   });
 

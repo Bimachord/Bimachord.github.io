@@ -21,17 +21,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Bima Chord - Chord Gitar dan Lirik Lagu">
   <meta name="twitter:description" content="Chord gitar dan lirik lagu Bima lengkap dan mudah dipelajari.">
-  <meta name="twitter:image" content="https://bimachord.github.io/assets/android-icon-192x192.png">
+  <meta name="twitter:image" content="https://bimachord.github.io/icon/android-icon-192x192.png">
 
-  <title>Bima Chord - Chord Gitar dan Lirik Lagu</title>
+  <title>Bimachord - Chord Gitar dan Lirik Lagu Bima</title>
+  <link rel="canonical" href="https://bimachord.github.io/">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="apple-touch-icon" sizes="57x57" href="/icon/apple-icon-57x57.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon/android-icon-192x192.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="msapplication-TileImage" content="ms-icon-144x144.png">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/icon/ms-icon-144x144.png">
+  <meta name="theme-color" content="#1a1a1a">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
@@ -68,16 +69,25 @@
     }
 
     .bottom-navbar .nav-item {
-      @apply flex flex-col items-center justify-center text-gray-400 p-2 text-xs transition-colors duration-200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      /* text-gray-400 */
+      padding: 8px;
+      font-size: 12px;
+      transition: color 0.2s;
     }
 
     .bottom-navbar .nav-item i {
-      @apply text-xl mb-1;
+      font-size: 20px;
+      margin-bottom: 4px;
     }
 
     .bottom-navbar .nav-item.active {
-      @apply text-blue-400;
-      /* Warna aktif */
+      color: #4ade80;
+      /* text-green-400 */
     }
 
     /* Style untuk tombol like/reply */
@@ -92,8 +102,8 @@
 
     .like-btn.liked,
     .reply-btn.replied {
-      color: #3b82f6;
-      /* Tailwind blue-500 */
+      color: #22c55e;
+      /* Tailwind green-500 */
     }
 
     .reply-form {
@@ -105,64 +115,69 @@
       height: auto;
     }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Bimachord",
+  "url": "https://bimachord.github.io/",
+  "description": "Kumpulan chord gitar dan lirik lagu daerah Bima (Mbojo) lengkap dengan transpose dan auto scroll.",
+  "inLanguage": "id"
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Styles/styles.css">
 </head>
 
 <body class="min-h-screen bg-gray-900 text-white flex flex-col">
 
-  <div id="install-banner" class="hidden bg-gray-800 border-b border-blue-500 p-4 sticky top-16 z-40">
-    <div class="flex items-center justify-between max-w-7xl mx-auto relative">
-        <div class="flex items-center space-x-3">
-            <img src="/icon/android-icon-48x48.png" alt="Icon" class="w-10 h-10 rounded-lg">
-            <div>
-                <p class="font-bold text-sm text-white">Instal Bimachord</p>
-                <p class="text-xs text-gray-400">Akses cepat tanpa browser!</p>
+  <div id="install-banner" class="hidden sticky top-16 z-40 w-full install-banner-anim">
+    <div class="w-full flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3 bg-gray-950/90 backdrop-blur-xl border-b border-green-500/20 shadow-lg shadow-black/20">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-green-500/15 ring-1 ring-green-400/30 flex items-center justify-center shrink-0">
+                <img src="/icon/android-icon-48x48.png" alt="Icon Bimachord" class="w-6 h-6 rounded-lg">
+            </div>
+            <div class="min-w-0">
+                <p class="font-semibold text-sm text-white leading-tight">Instal Bimachord</p>
+                <p class="text-xs text-gray-400 truncate">Akses lebih cepat langsung dari layar utama</p>
             </div>
         </div>
-        
-        <div class="flex items-center space-x-4">
-            <button id="install-button" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-sm font-bold transition">
-                Unduh
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="install-button" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-lg shadow-green-600/20">
+                Instal
             </button>
-            <button id="close-banner" class="text-gray-400 hover:text-white transition">
-                <i class="fas fa-times text-lg"></i>
+            <button id="close-banner" class="w-9 h-9 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition flex items-center justify-center" aria-label="Tutup">
+                <i class="fas fa-times"></i>
             </button>
         </div>
     </div>
-</div>
+  </div>
 
-  <nav class="bg-blue-600 shadow-lg">
+  <nav class="sticky top-0 z-50 bg-gray-950/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
-        <a class="flex items-center space-x-2" href="/">
-          <img src="/assets/img2.png" alt="Logo" class="h-8 w-auto">
-          <span class="text-xl font-bold tracking-wide">Bimachord.com</span>
+        <a class="flex items-center space-x-3 group" href="/">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-green-500/15 ring-1 ring-green-400/30">
+            <img src="/assets/img2.png" alt="Logo Bimachord" class="h-6 w-auto">
+          </span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Bima<span class="text-green-400">chord</span></span>
         </a>
 
         <div class="lg:hidden">
           <button id="navbar-toggle" type="button"
-            class="text-white hover:text-gray-200 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
-            <i class="fas fa-bars h-6 w-6"></i>
+            class="text-gray-200 hover:text-white p-2 rounded-xl hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-green-400/50" aria-label="Buka menu">
+            <i class="fas fa-bars text-lg"></i>
           </button>
         </div>
 
         <div class="hidden lg:block">
-          <div class="ml-10 flex items-baseline space-x-4">
-            <a href="/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-            <a href="/tentang.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Tentang
-              Saya</a>
-            <a href="/lagu/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">List
-              Lagu</a>
-            <a href="/buku-tamu.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Request
-              Lagu Hubungi Saya</a>
-
+          <div class="ml-10 flex items-center space-x-1">
+            <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Home</a>
+            <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Tentang</a>
+            <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Daftar Lagu</a>
+            <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Request Lagu</a>
             <div id="logout-nav-item" style="display: none;">
-              <button
-                class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-full transition-colors duration-200"
-                onclick="handleLogout()" title="Keluar">
+              <button class="ml-2 bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2 px-3 rounded-xl ring-1 ring-red-400/30 transition" onclick="handleLogout()" title="Keluar">
                 <i class="fas fa-sign-out-alt"></i>
               </button>
             </div>
@@ -171,23 +186,14 @@
       </div>
     </div>
 
-    <div class="lg:hidden hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        <a href="/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Home</a>
-        <a href="/tentang.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Tentang
-          Saya</a>
-        <a href="/lagu/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">List
-          Lagu</a>
-        <a href="/buku-tamu.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Request
-          Lagu Hubungi Saya</a>
+    <div class="lg:hidden hidden border-t border-white/10 bg-gray-950/95" id="mobile-menu">
+      <div class="px-3 pt-3 pb-4 space-y-1">
+        <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Home</a>
+        <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Tentang</a>
+        <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Daftar Lagu</a>
+        <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Request Lagu</a>
         <div id="logout-nav-item-mobile" style="display: none;">
-          <button
-            class="w-full text-left bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-md transition-colors duration-200 mt-2"
-            onclick="handleLogout()" title="Keluar">
+          <button class="w-full text-left bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2.5 px-3 rounded-xl ring-1 ring-red-400/30 transition mt-2" onclick="handleLogout()" title="Keluar">
             <i class="fas fa-sign-out-alt mr-2"></i>Keluar
           </button>
         </div>
@@ -205,15 +211,17 @@
   <div class="container mx-auto px-4 mt-8 mb-4 flex-grow">
     <div class="relative w-full max-w-sm mx-auto">
       <input type="text" id="myInput" placeholder="Cari Lagu..."
-        class="w-full p-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        class="w-full p-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
 
       <ul id="myList">
       </ul>
     </div>
 
-    <div class="bg-gray-800 text-center py-4 my-6 rounded-xl shadow-lg border-2 border-green-500">
-      <p class="italic text-3xl text-green-400 font-extrabold tracking-wider">Bimachord.com</p>
-      <h2 class="text-xl text-green-400 font-mono mt-2">Welcom to Bimachord</h2>
+    <div class="premium-card text-center py-10 px-6 my-8 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-green-500/10 to-transparent pointer-events-none"></div>
+      <p class="text-sm font-semibold tracking-[0.25em] text-green-400 uppercase mb-3">Chord Gitar &amp; Lirik Lagu Bima</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white">Selamat Datang di <span class="text-green-400">Bimachord</span></h1>
+      <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Kumpulan chord dasar, lirik, transpose, dan auto scroll untuk lagu-lagu daerah Bima.</p>
     </div>
 
     <div class="flex justify-center my-6">
@@ -234,7 +242,7 @@
         Bimachord.com hadir sebagai sumbangsih terhadap dunia musik dengan menghadirkan chord-chord kunci gitar dasar
         dari khusus Lagu "Bima" saja.
       </p>
-      <blockquote class="italic p-4 bg-gray-800 border-l-4 border-blue-500 rounded-md">
+      <blockquote class="italic p-4 bg-gray-800 border-l-4 border-green-500 rounded-md">
         "Oyaa, sebelum kalian melangkah lebih jauh untuk menjelajahi situs ini, kami tekankan lagi bahwa hampir
         keseluruhan chord kunci gitar yang ada di situs ini di publikasikan menjadi chord dasar dan terdapat juga
         beberapa penyederhanaan chord dari chord aslinya, jika kami pikir ada chord lain yang lebih mudah dan dasar yang
@@ -257,18 +265,18 @@
 
     <div class="py-5" id="link-komponen"></div>
 
-    <div class="bg-gray-800 p-6 rounded-xl shadow-xl mt-8">
-      <h3 class="text-2xl font-semibold mb-4 text-white border-b border-gray-700 pb-2">Kritik dan Saran</h3>
+    <div class="premium-card p-6 md:p-8 mt-8">
+      <h3 class="text-2xl font-bold mb-4 text-white">Kritik dan Saran</h3>
 
       <form id="comment-form" class="space-y-4">
         <div>
           <label for="comment" class="block text-sm font-medium text-gray-400">Tulis Komentar Anda</label>
           <textarea
-            class="w-full p-3 mt-1 border border-gray-700 rounded-lg bg-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200"
+            class="w-full p-3 mt-1 border border-gray-700 rounded-lg bg-gray-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
             id="comment" rows="5" placeholder="Masukkan kritik dan saran Anda di sini..." required></textarea>
         </div>
         <button type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 transform hover:scale-[1.01] shadow-md">
+          class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200 transform hover:scale-[1.01] shadow-md">
           Submit Komentar
         </button>
       </form>
@@ -280,7 +288,7 @@
 
         <div class="text-center my-4">
           <button id="read-more-btn"
-            class="bg-transparent border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white font-semibold py-2 px-4 rounded-full transition-colors duration-200"
+            class="bg-transparent border border-green-500 text-green-400 hover:bg-green-500 hover:text-white font-semibold py-2 px-4 rounded-full transition-colors duration-200"
             style="display: none;" onclick="showAllComments()">
             Tampilkan Semua Komentar
           </button>
@@ -290,88 +298,63 @@
   </div>
 
 
-  <footer class="bg-gray-800 text-gray-400 text-center py-6 mt-6 pb-24 lg:pb-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="space-y-4">
-        <p class="text-sm italic text-green-400">
-          &copy; 2024–2025 Chord Dasar &amp; Lirik Lagu.
-        </p>
+  <footer style="margin-bottom: 70px;" class="mt-14 border-t border-white/10 bg-gray-950/60">
+    <div class="max-w-6xl mx-auto px-4 py-10">
+        <div class="flex flex-col items-center text-center gap-5">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-green-500/15 ring-1 ring-green-400/30">
+                    <img src="/assets/img2.png" alt="Bimachord" class="h-6 w-auto">
+                </span>
+                <div class="text-left">
+                    <p class="text-white font-extrabold tracking-tight">Bimachord</p>
+                    <p class="text-xs text-gray-400">Chord & Lirik Lagu Bima</p>
+                </div>
+            </div>
 
-        <ul class="flex justify-center space-x-4 text-sm">
-          <li>
-            <a href="/privacy.html" class="hover:text-white transition-colors duration-200 underline">
-              Kebijakan Privasi
-            </a>
-          </li>
-          <li>|</li>
-          <li>
-            <a href="/temrs.html" class="hover:text-white transition-colors duration-200 underline">
-              Syarat &amp; Ketentuan
-            </a>
-          </li>
-        </ul>
+            <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-gray-400">
+                <a href="/privacy.html" class="hover:text-green-400 transition">Kebijakan Privasi</a>
+                <span class="text-gray-700 hidden sm:inline">•</span>
+                <a href="/temrs.html" class="hover:text-green-400 transition">Syarat &amp; Ketentuan</a>
+            </div>
 
-        <div class="flex justify-center space-x-6">
-          <a href="https://www.facebook.com/profile.php?id=100093961165463" target="_blank"
-            class="text-gray-400 hover:text-blue-500 transition-colors duration-200">
-            <i class="fab fa-facebook-f fa-lg"></i>
-          </a>
-          <a href="https://wa.me/6287841947229" target="_blank"
-            class="text-gray-400 hover:text-green-500 transition-colors duration-200">
-            <i class="fab fa-whatsapp fa-lg"></i>
-          </a>
-          <a href="https://instagram.com" target="_blank"
-            class="text-gray-400 hover:text-pink-500 transition-colors duration-200">
-            <i class="fab fa-instagram fa-lg"></i>
-          </a>
+            <div class="flex items-center gap-3">
+                <a href="https://www.facebook.com/profile.php?id=100093961165463" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-gray-300 hover:text-green-400 hover:ring-green-400/30 transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/6287841947229" target="_blank" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-gray-300 hover:text-green-400 hover:ring-green-400/30 transition"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 ring-1 ring-white/10 flex items-center justify-center text-gray-300 hover:text-pink-400 hover:ring-pink-400/30 transition"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <p class="text-xs text-gray-500">&copy; 2024–2026 Bimachord. Dibuat untuk pecinta musik Bima.</p>
         </div>
-      </div>
     </div>
   </footer>
 
-  <div id="BottomBar-komponen"
-    class="fixed inset-x-0 bottom-0 z-50 bg-gray-900 border-t-4 border-green-500/0 md:hidden shadow-2xl">
-    <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
-
-        <a href="/" id="nav-home" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="home" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-home text-xl text-gray-400 group-hover:text-green-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-green-400 transition duration-150 font-medium">Home</span>
-            <div class="absolute top-0 h-1 w-full bg-green-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+  <div id="BottomBar-komponen" class="bottom-bar fixed inset-x-0 bottom-0 z-50 bg-gray-950/90 backdrop-blur-xl border-t border-white/10 md:hidden shadow-[0_-10px_30px_rgba(0,0,0,.35)]">
+    <div class="flex justify-around items-center h-[68px] max-w-lg mx-auto px-2 pb-[env(safe-area-inset-bottom)]">
+        <a href="/" id="nav-home" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="home" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-400 group-[.active]:bg-green-500/15 group-[.active]:text-green-400 transition"><i class="fas fa-home text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-green-400 font-medium">Home</span>
         </a>
-
-        <a href="#" id="nav-search" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            onclick="goToInput(); return false;" data-page="search">
-            <i class="fas fa-search text-xl text-gray-400 group-hover:text-blue-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-blue-400 transition duration-150 font-medium">Cari</span>
-            <div class="absolute top-0 h-1 w-full bg-blue-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="#" id="nav-search" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" onclick="goToInput(); return false;" data-page="search">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-400 group-[.active]:bg-green-500/15 group-[.active]:text-green-400 transition"><i class="fas fa-search text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-green-400 font-medium">Cari</span>
         </a>
-
-        <a href="/lagu/index.html" id="nav-chord" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="chord" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-music text-xl text-gray-400 group-hover:text-yellow-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-yellow-400 transition duration-150 font-medium">Chord</span>
-            <div class="absolute top-0 h-1 w-full bg-yellow-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="/lagu/index.html" id="nav-chord" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="chord" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-yellow-400 group-[.active]:bg-yellow-500/15 group-[.active]:text-yellow-400 transition"><i class="fas fa-music text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-yellow-400 font-medium">Chord</span>
         </a>
-
-        <a href="/tunning.html" id="nav-tuning" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="tuning" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-sliders-h text-xl text-gray-400 group-hover:text-red-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-red-400 transition duration-150 font-medium">Tuning</span>
-            <div class="absolute top-0 h-1 w-full bg-red-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="/tunning.html" id="nav-tuning" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="tuning" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-red-400 group-[.active]:bg-red-500/15 group-[.active]:text-red-400 transition"><i class="fas fa-sliders-h text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-red-400 font-medium">Tuning</span>
         </a>
-
     </div>
-</div>
-<script>
-function openWithAd(e, originalUrl) {
-  e.preventDefault();
-  // buka tab iklan
-  window.open("https://iklan.com", "_blank");
-  // buka tab halaman asli
-  window.open(originalUrl, "_self");
-}
-</script>
+  </div>
+  <script>
+  function openWithAd(e, originalUrl) {
+    e.preventDefault();
+    window.open("https://www.revenuecpmgate.com/bhhkssufkx?key=4a0f863c856144a2113db97a5bea6e02", "_blank");
+    window.open(originalUrl, "_self");
+  }
+  </script>
 
   <script src="Js/scripts.js"></script>
 
@@ -399,13 +382,9 @@ function openWithAd(e, originalUrl) {
 
     // --- Fungsi untuk Mengatur Status Active pada Bottom Navbar ---
     function setActiveBottomNav(activePage) {
-      const navItems = document.querySelectorAll('#bottom-nav .nav-item');
+      const navItems = document.querySelectorAll('.nav-item-bottom');
       navItems.forEach(item => {
-        item.classList.remove('active');
-
-        if (item.getAttribute('data-page') === activePage) {
-          item.classList.add('active');
-        }
+        item.classList.toggle('active', item.getAttribute('data-page') === activePage);
       });
     }
 
@@ -475,6 +454,13 @@ function openWithAd(e, originalUrl) {
         navigator.serviceWorker.register('/sw.js')
           .then(reg => console.log('Service Worker terdaftar!', reg))
           .catch(err => console.log('Service Worker gagal:', err));
+      });
+
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
       });
     }
 </script>

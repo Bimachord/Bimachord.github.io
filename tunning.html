@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,12 +9,12 @@
   <meta name="description" content="Guitar Tuner Online gratis untuk menyetem gitar kamu dengan akurat. Gunakan mikrofon untuk deteksi nada otomatis." />
   <meta name="keywords" content="guitar tuner, stem gitar, tuner gitar online, bimachord, akord, gitar akurat" />
   <meta name="author" content="BimaChord" />
-  <link rel="canonical" href="https://bimachord.github.io/tuning.html" />
+  <link rel="canonical" href="https://bimachord.github.io/tunning.html" />
 
   <!-- ✅ Open Graph -->
   <meta property="og:title" content="🎸 Guitar Tuner Online - BimaChord" />
   <meta property="og:description" content="Stem gitar kamu dengan presisi menggunakan tuner online berbasis mikrofon. Cepat, mudah, dan gratis!" />
-  <meta property="og:url" content="https://bimachord.github.io/tuning.html" />
+  <meta property="og:url" content="https://bimachord.github.io/tunning.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://bimachord.github.io/assets/logo.png" />
 
@@ -31,7 +31,7 @@
   <link rel="manifest" href="/manifest.json" />
   <meta name="msapplication-TileColor" content="#ffffff" />
   <meta name="msapplication-TileImage" content="/icon/ms-icon-144x144.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#1a1a1a" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1050785283670276"
      crossorigin="anonymous"></script>
   <!-- Tailwind -->
@@ -39,62 +39,85 @@
 
   <!-- Custom Styles -->
   <style>
-    html {
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-    .glow {
-      box-shadow: 0 0 20px 5px #00ff00;
-      transition: box-shadow 0.3s ease-in-out;
-    }
-    .note-btn.active {
-      background-color: #16a34a;
-      font-weight: bold;
-    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .glow { box-shadow: 0 0 20px 5px #22c55e; transition: box-shadow 0.3s ease-in-out; }
+    .note-btn.active { background: rgba(34,197,94,.25) !important; color: #4ade80 !important; box-shadow: inset 0 0 0 1px rgba(74,222,128,.45); }
+    #needle-svg { transition: transform .18s cubic-bezier(.2,.8,.2,1); transform-origin: 110px 110px; }
+    #note.in-tune { color: #4ade80; text-shadow: 0 0 30px rgba(74,222,128,.25); }
+    #detune.in-tune { color: #4ade80; }
+    .tuner-ring { background: radial-gradient(circle at 50% 120%, rgba(34,197,94,.12), transparent 55%); }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Styles/styles.css">
 </head>
 
-<body class="bg-gray-900 text-white font-sans">
-  <div class="min-h-screen flex flex-col items-center justify-center space-y-6">
-    <h1 class="text-3xl font-bold">Guitar Tuner</h1>
+<body class="bg-gray-950 text-white min-h-screen">
+  <div class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-3xl premium-card p-6 md:p-10 text-center tuner-ring overflow-hidden">
+      <div class="flex items-center justify-between mb-6">
+        <a href="/" class="text-gray-400 hover:text-white transition text-sm font-medium"><i class="fas fa-arrow-left mr-2"></i>Beranda</a>
+        <span class="text-xs font-semibold tracking-[0.2em] text-green-400 uppercase">Guitar Tuner</span>
+        <div class="w-16"></div>
+      </div>
 
-    <!-- Tombol Mulai Tuning -->
-    <button onclick="startTuner()" class="px-4 py-2 bg-green-600 rounded hover:bg-green-700 transition">Mulai Tuning</button>
+            <div class="mb-2">
+        <p id="tune-status" class="text-sm md:text-base font-semibold text-gray-400 h-6 transition-colors duration-200">Petik senar untuk mulai</p>
+        <h2 id="note" class="text-6xl md:text-7xl font-extrabold tracking-tight text-white mt-2 transition-colors duration-300">Nada: -</h2>
+        <p id="detune" class="text-base md:text-lg text-gray-400 mt-2 h-7 transition-colors duration-200">Detune: -</p>
+      </div>
 
-    <div class="flex space-x-2">
-      <button onclick="selectNote('E2', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">E</button>
-      <button onclick="selectNote('A2', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">A</button>
-      <button onclick="selectNote('D3', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">D</button>
-      <button onclick="selectNote('G3', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">G</button>
-      <button onclick="selectNote('B3', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">B</button>
-      <button onclick="selectNote('E4', this)" class="px-3 py-1 bg-blue-600 rounded transition note-btn">e</button>
-      <button onclick="autoDetectMode()" class="px-3 py-1 bg-green-600 rounded">Auto</button>
+      <div class="relative w-full max-w-md mx-auto mt-8 mb-2">
+        <svg viewBox="0 0 220 130" class="w-full h-auto">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.7"/>
+              <stop offset="50%" stop-color="#22c55e" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.7"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="url(#gaugeGrad)" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+          <g stroke="rgba(255,255,255,.25)" stroke-width="2">
+            <line x1="110" y1="20" x2="110" y2="32"/>
+            <line x1="65" y1="32" x2="70" y2="43" />
+            <line x1="155" y1="32" x2="150" y2="43" />
+            <line x1="32" y1="65" x2="42" y2="72" />
+            <line x1="188" y1="65" x2="178" y2="72" />
+          </g>
+          <text x="45" y="95" text-anchor="middle" fill="rgba(255,255,255,.45)" font-size="8" font-weight="700">RENDAH</text>
+          <text x="175" y="95" text-anchor="middle" fill="rgba(255,255,255,.45)" font-size="8" font-weight="700">TINGGI</text>
+          <text x="110" y="48" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="700">IN TUNE</text>
+          <line id="needle-svg" x1="110" y1="110" x2="110" y2="34" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" transform="rotate(0 110 110)" style="filter: drop-shadow(0 0 6px rgba(74,222,128,.45));" />
+          <circle cx="110" cy="110" r="8" fill="#111827" stroke="#4ade80" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="flex justify-center gap-2 mb-8">
+        <div id="led1" class="w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+        <div id="led2" class="w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+        <div id="led3" class="w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+        <div id="led4" class="w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+        <div id="led5" class="w-2.5 h-2.5 rounded-full bg-gray-700"></div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 md:gap-3 mb-8">
+        <button onclick="selectNote('E2', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">E</button>
+        <button onclick="selectNote('A2', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">A</button>
+        <button onclick="selectNote('D3', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">D</button>
+        <button onclick="selectNote('G3', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">G</button>
+        <button onclick="selectNote('B3', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">B</button>
+        <button onclick="selectNote('E4', this)" class="note-btn w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-gray-200 font-bold transition">e</button>
+        <button onclick="autoDetectMode()" class="px-5 h-12 md:h-14 rounded-full bg-green-600/20 hover:bg-green-600/30 text-green-300 ring-1 ring-green-400/30 font-semibold transition">Auto</button>
+      </div>
+
+      <button onclick="startTuner()" class="px-8 py-3.5 bg-green-600 hover:bg-green-500 text-white font-semibold rounded-xl shadow-lg shadow-green-600/20 transition">
+        <i class="fas fa-microphone mr-2"></i>Mulai Tuning
+      </button>
+
+      <div class="mt-8">
+        <canvas id="wave" width="600" height="100" class="w-full max-w-full bg-black/30 ring-1 ring-white/10 rounded-xl"></canvas>
+      </div>
     </div>
-
-    <div class="text-center">
-      <h2 class="text-4xl" id="note">Nada: -</h2>
-      <p id="detune" class="text-xl">Detune: -</p>
-    </div>
-
-    <!-- Dial -->
-    <div class="relative w-64 h-32">
-      <svg viewBox="0 0 200 100" class="w-full h-full">
-        <path d="M 10 100 A 90 90 0 0 1 190 100" fill="none" stroke="#444" stroke-width="10"/>
-        <line id="needle-svg" x1="100" y1="100" x2="100" y2="20" stroke="red" stroke-width="4" stroke-linecap="round" transform="rotate(0 100 100)" />
-      </svg>
-    </div>
-
-    <!-- LED -->
-    <div class="flex space-x-1 mt-2">
-      <div id="led1" class="w-3 h-3 rounded-full bg-gray-700"></div>
-      <div id="led2" class="w-3 h-3 rounded-full bg-gray-700"></div>
-      <div id="led3" class="w-3 h-3 rounded-full bg-gray-700"></div>
-      <div id="led4" class="w-3 h-3 rounded-full bg-gray-700"></div>
-      <div id="led5" class="w-3 h-3 rounded-full bg-gray-700"></div>
-    </div>
-
-    <!-- Waveform -->
-    <canvas id="wave" width="600" height="100" class="mt-4 bg-black rounded"></canvas>
   </div>
   
 <script>
@@ -151,36 +174,67 @@
 
   async function startTuner() {
     try {
-      console.log("🔊 Memulai akses mikrofon...");
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: false
+        }
+      });
       await audioContext.resume();
 
-      console.log("✅ Mikrofon diizinkan dan stream diterima.");
       microphone = audioContext.createMediaStreamSource(stream);
+
+      // Filter untuk fokus ke rentang gitar dan kurangi suara vokal/rumble
+      hpFilter = audioContext.createBiquadFilter();
+      hpFilter.type = 'highpass';
+      hpFilter.frequency.value = 70;
+      hpFilter.Q.value = 0.7;
+
+      lpFilter = audioContext.createBiquadFilter();
+      lpFilter.type = 'lowpass';
+      lpFilter.frequency.value = 1100;
+      lpFilter.Q.value = 0.7;
+
       analyser = audioContext.createAnalyser();
-      analyser.fftSize = 2048;
+      analyser.fftSize = 4096;
       bufferLength = analyser.fftSize;
       dataArray = new Float32Array(bufferLength);
-      microphone.connect(analyser);
+
+      microphone.connect(hpFilter);
+      hpFilter.connect(lpFilter);
+      lpFilter.connect(analyser);
 
       waveCanvas = document.getElementById("wave");
       waveCtx = waveCanvas.getContext("2d");
-
-      console.log("🎛️ Analisis suara dimulai...");
       updatePitch();
     } catch (e) {
-      console.error("🚫 Gagal mengakses mikrofon:", e);
-      alert("❌ Tidak dapat mengakses mikrofon: " + e.message);
+      alert("Tidak dapat mengakses mikrofon: " + e.message);
     }
+  }
+
+  function resetDisplay() {
+    const noteEl = document.getElementById("note");
+    const detuneEl = document.getElementById("detune");
+    const statusEl = document.getElementById("tune-status");
+    noteEl.innerText = `Nada: -`;
+    noteEl.classList.remove("in-tune");
+    detuneEl.innerText = `Detune: -`;
+    detuneEl.classList.remove("in-tune");
+    if (statusEl) { statusEl.textContent = "Petik senar untuk mulai"; statusEl.style.color = ""; }
+    document.getElementById("needle-svg").setAttribute("transform", `rotate(0 110 110)`);
+    ["led1","led2","led3","led4","led5"].forEach(id => {
+      const led = document.getElementById(id);
+      led.style.backgroundColor = '#444';
+      led.classList.remove("glow");
+    });
   }
 
   function updatePitch() {
     if (!analyser) return;
 
     analyser.getFloatTimeDomainData(dataArray);
-    let pitch = autoCorrelate(dataArray, audioContext.sampleRate);
-    console.log("🎼 Pitch terdeteksi:", pitch.toFixed(2));
 
     waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
     waveCtx.lineWidth = 2;
@@ -197,56 +251,95 @@
     }
     waveCtx.stroke();
 
-    if (pitch !== -1) {
-      let note = noteFromFreq(pitch);
-      console.log("🔖 Nada:", note);
-      document.getElementById("note").innerText = `Nada: ${note}`;
+    const result = autoCorrelate(dataArray, audioContext.sampleRate);
+    const pitch = result.freq;
+    const confidence = result.confidence;
 
-      let detuneText = "-";
-      let angle = 0;
-
-      if (autoDetect) {
-        for (let key in notesFreq) {
-          if (Math.abs(pitch - notesFreq[key]) < 10) {
-            targetNote = key;
-            document.querySelectorAll('.note-btn').forEach(btn => {
-              const btnNote = buttonNoteMap[btn.innerText];
-              btn.classList.toggle('active', key === btnNote);
-            });
-            break;
-          }
-        }
-      }
-
-      if (targetNote && notesFreq[targetNote]) {
-        let targetFreq = notesFreq[targetNote];
-        let diff = pitch - targetFreq;
-        detuneText = `${diff.toFixed(2)} Hz`;
-        angle = Math.min(45, Math.max(-45, diff * 2));
-
-        const leds = ["led1", "led2", "led3", "led4", "led5"];
-        leds.forEach(id => {
-          const led = document.getElementById(id);
-          led.style.backgroundColor = '#444';
-          led.classList.remove("glow");
-        });
-
-        if (Math.abs(diff) < 1) {
-          const led = document.getElementById("led3");
-          led.style.backgroundColor = 'lime';
-          led.classList.add("glow");
-        } else if (diff < -5) document.getElementById("led1").style.backgroundColor = 'red';
-        else if (diff < 0) document.getElementById("led2").style.backgroundColor = 'orange';
-        else if (diff > 5) document.getElementById("led5").style.backgroundColor = 'red';
-        else if (diff > 0) document.getElementById("led4").style.backgroundColor = 'orange';
-      }
-
-      document.getElementById("detune").innerText = `Detune: ${detuneText}`;
-      document.getElementById("needle-svg").setAttribute("transform", `rotate(${angle} 100 100)`);
-    } else {
-      document.getElementById("note").innerText = `Nada: -`;
-      document.getElementById("detune").innerText = `Detune: -`;
+    // Gate: hanya rentang gitar + sinyal cukup jelas (kurangi deteksi suara manusia/noise)
+    const inGuitarRange = pitch >= 70 && pitch <= 1100;
+    const confident = confidence >= 0.85 && result.rms >= 0.008;
+    if (pitch === -1 || !inGuitarRange || !confident) {
+      stableFrames = 0;
+      smoothPitch = -1;
+      resetDisplay();
+      requestAnimationFrame(updatePitch);
+      return;
     }
+
+    // Smoothing agar deteksi stabil
+    if (smoothPitch === -1) smoothPitch = pitch;
+    smoothPitch = smoothPitch * 0.75 + pitch * 0.25;
+
+    const note = noteFromFreq(smoothPitch);
+    if (note === lastDetectedNote) stableFrames++;
+    else { lastDetectedNote = note; stableFrames = 0; }
+    if (stableFrames < 2) {
+      requestAnimationFrame(updatePitch);
+      return;
+    }
+
+    document.getElementById("note").innerText = `Nada: ${note}`;
+
+    let detuneText = "-";
+    let angle = 0;
+
+    if (autoDetect) {
+      let closestKey = null, closestDiff = Infinity;
+      for (let key in notesFreq) {
+        const d = Math.abs(smoothPitch - notesFreq[key]);
+        if (d < closestDiff) { closestDiff = d; closestKey = key; }
+      }
+      if (closestKey && closestDiff < 15) {
+        targetNote = closestKey;
+        document.querySelectorAll('.note-btn').forEach(btn => {
+          const btnNote = buttonNoteMap[btn.innerText];
+          btn.classList.toggle('active', closestKey === btnNote);
+        });
+      }
+    }
+
+    const noteEl = document.getElementById("note");
+    const detuneEl = document.getElementById("detune");
+    const statusEl = document.getElementById("tune-status");
+    noteEl.classList.remove("in-tune");
+    detuneEl.classList.remove("in-tune");
+
+    if (targetNote && notesFreq[targetNote]) {
+      let targetFreq = notesFreq[targetNote];
+      let diff = smoothPitch - targetFreq;
+      detuneText = `${diff.toFixed(2)} Hz`;
+      angle = Math.min(45, Math.max(-45, diff * 2));
+
+      const leds = ["led1", "led2", "led3", "led4", "led5"];
+      leds.forEach(id => {
+        const led = document.getElementById(id);
+        led.style.backgroundColor = '#444';
+        led.classList.remove("glow");
+      });
+
+      if (Math.abs(diff) < 1) {
+        const led = document.getElementById("led3");
+        led.style.backgroundColor = 'lime';
+        led.classList.add("glow");
+        noteEl.classList.add("in-tune");
+        detuneEl.classList.add("in-tune");
+        if (statusEl) { statusEl.textContent = "Pas! Sudah in tune"; statusEl.style.color = "#4ade80"; }
+      } else if (diff < 0) {
+        if (statusEl) { statusEl.textContent = "Terlalu rendah - kencangkan senar"; statusEl.style.color = "#fbbf24"; }
+        if (diff < -5) document.getElementById("led1").style.backgroundColor = 'red';
+        else document.getElementById("led2").style.backgroundColor = 'orange';
+      } else {
+        if (statusEl) { statusEl.textContent = "Terlalu tinggi - kendurkan senar"; statusEl.style.color = "#fbbf24"; }
+        if (diff > 5) document.getElementById("led5").style.backgroundColor = 'red';
+        else document.getElementById("led4").style.backgroundColor = 'orange';
+      }
+    } else if (statusEl) {
+      statusEl.textContent = "Mendeteksi nada...";
+      statusEl.style.color = "";
+    }
+
+    detuneEl.innerText = `Detune: ${detuneText}`;
+    document.getElementById("needle-svg").setAttribute("transform", `rotate(${angle} 110 110)`);
 
     requestAnimationFrame(updatePitch);
   }

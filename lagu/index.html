@@ -10,8 +10,8 @@
         content="Chord lagu bima lengkap dengan lirik dan kunci gitar. Belajar chord gitar dengan mudah di Bimachord!">
 
     <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/icon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#1a1a1a">
     <meta property="og:image" content="https://bimachord.github.io/icon/android-icon-192x192.png" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1050785283670276"
         crossorigin="anonymous"></script>
@@ -19,44 +19,47 @@
     <script src="https://cdn.tailwindcss.com"></script> 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
 
-    <title>List Lagu - Bimachord</title>
+    <title>Daftar Lagu Bima - Chord Gitar dan Lirik | Bimachord</title>
+    <meta name="description" content="Daftar lengkap chord gitar dan lirik lagu daerah Bima (Mbojo). Pilih lagu dan mainkan dengan transpose serta auto scroll.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bimachord.github.io/lagu/">
+    <meta property="og:title" content="Daftar Lagu Bima - Chord Gitar dan Lirik | Bimachord">
+    <meta property="og:description" content="Daftar lengkap chord gitar dan lirik lagu daerah Bima (Mbojo). Pilih lagu dan mainkan dengan transpose serta auto scroll.">
+    <meta property="og:url" content="https://bimachord.github.io/lagu/">
+    <meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Daftar Lagu Bima","url":"https://bimachord.github.io/lagu/","description":"Daftar lengkap chord gitar dan lirik lagu daerah Bima (Mbojo). Pilih lagu dan mainkan dengan transpose serta auto scroll.","isPartOf":{"@type":"WebSite","name":"Bimachord","url":"https://bimachord.github.io/"}}
+</script>  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Styles/styles.css">
 </head>
 
 <body class="bg-gray-900 text-white min-h-screen flex flex-col">
 
-      <nav class="bg-blue-600 shadow-lg">
+      <nav class="sticky top-0 z-50 bg-gray-950/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
-        <a class="flex items-center space-x-2" href="/">
-          <img src="/assets/img2.png" alt="Logo" class="h-8 w-auto">
-          <span class="text-xl font-bold tracking-wide">Bimachord.com</span>
+        <a class="flex items-center space-x-3 group" href="/">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-green-500/15 ring-1 ring-green-400/30">
+            <img src="/assets/img2.png" alt="Logo Bimachord" class="h-6 w-auto">
+          </span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Bima<span class="text-green-400">chord</span></span>
         </a>
 
         <div class="lg:hidden">
           <button id="navbar-toggle" type="button"
-            class="text-white hover:text-gray-200 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
-            <i class="fas fa-bars h-6 w-6"></i>
+            class="text-gray-200 hover:text-white p-2 rounded-xl hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-green-400/50" aria-label="Buka menu">
+            <i class="fas fa-bars text-lg"></i>
           </button>
         </div>
 
         <div class="hidden lg:block">
-          <div class="ml-10 flex items-baseline space-x-4">
-            <a href="/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-            <a href="/tentang.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Tentang
-              Saya</a>
-            <a href="/lagu/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">List
-              Lagu</a>
-            <a href="/buku-tamu.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Request
-              Lagu Hubungi Saya</a>
-
+          <div class="ml-10 flex items-center space-x-1">
+            <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Home</a>
+            <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Tentang</a>
+            <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Daftar Lagu</a>
+            <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Request Lagu</a>
             <div id="logout-nav-item" style="display: none;">
-              <button
-                class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-full transition-colors duration-200"
-                onclick="handleLogout()" title="Keluar">
+              <button class="ml-2 bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2 px-3 rounded-xl ring-1 ring-red-400/30 transition" onclick="handleLogout()" title="Keluar">
                 <i class="fas fa-sign-out-alt"></i>
               </button>
             </div>
@@ -65,23 +68,14 @@
       </div>
     </div>
 
-    <div class="lg:hidden hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        <a href="/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Home</a>
-        <a href="/tentang.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Tentang
-          Saya</a>
-        <a href="/lagu/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">List
-          Lagu</a>
-        <a href="/buku-tamu.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Request
-          Lagu Hubungi Saya</a>
+    <div class="lg:hidden hidden border-t border-white/10 bg-gray-950/95" id="mobile-menu">
+      <div class="px-3 pt-3 pb-4 space-y-1">
+        <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Home</a>
+        <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Tentang</a>
+        <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Daftar Lagu</a>
+        <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Request Lagu</a>
         <div id="logout-nav-item-mobile" style="display: none;">
-          <button
-            class="w-full text-left bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-md transition-colors duration-200 mt-2"
-            onclick="handleLogout()" title="Keluar">
+          <button class="w-full text-left bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2.5 px-3 rounded-xl ring-1 ring-red-400/30 transition mt-2" onclick="handleLogout()" title="Keluar">
             <i class="fas fa-sign-out-alt mr-2"></i>Keluar
           </button>
         </div>
@@ -94,27 +88,29 @@
       const menu = document.getElementById('mobile-menu');
       menu.classList.toggle('hidden');
     });
-    handleLogout();
   </script>
     
 
     <div class="container mx-auto mt-4 px-4 relative max-w-xl mb-3">
         <input type="text" id="myInput" 
-            class="w-full p-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            class="w-full p-3 text-white bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
             onkeyup="searchFunction()" placeholder="Cari Lagu...">
         
-        <ul id="myList" class="hidden absolute z-10 w-full mt-1 bg-gray-700 border border-blue-500 rounded-lg shadow-2xl max-h-80 overflow-y-auto">
+        <ul id="myList" class="hidden absolute z-10 w-full mt-1 bg-gray-700 border border-green-500 rounded-lg shadow-2xl max-h-80 overflow-y-auto">
         </ul>
     </div>
 
-    <div class="bg-gray-800 text-center py-4 protected-text shadow-lg">
-        <p class="italic text-green-400 text-4xl font-bold mb-0">Bimachord.com</p>
+    <div class="max-w-4xl mx-auto px-4 mt-8">
+        <div class="premium-card text-center py-10 px-6">
+            <p class="text-sm font-semibold tracking-[0.25em] text-green-400 uppercase mb-3">Koleksi Lagu</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">Daftar Lagu <span class="text-green-400">Bima</span></h1>
+            <p class="text-gray-400 mt-3">Pilih lagu, lihat chord, dan mainkan dengan transpose & auto scroll.</p>
+        </div>
     </div>
 
     <div class="container mx-auto mt-6 px-4 flex-grow">
         <div class="max-w-xl mx-auto">
-            <h3 class="text-center text-3xl font-extrabold text-blue-400 mb-4">Daftar Lagu</h3>
-            
+
             <div class="adstera text-center mb-6 border border-yellow-500 p-2 bg-gray-800 rounded-lg">
                 <a href=""><img alt="banner" class="mx-auto"
                         src="https://landings-cdn.adsterratech.com/referralBanners/gif/468x60_adsterra_reff.gif" /></a>
@@ -123,72 +119,72 @@
             <div class="content-list bg-gray-800 p-5 rounded-xl shadow-lg border border-gray-700">
                 <ul class="space-y-2">
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./nangi-dana-tambora.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./nangi-dana-tambora.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Nangi Dana Tambora
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./sapa-moti-malingi.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./sapa-moti-malingi.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Sapa Moti Malingi
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./pasole.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./pasole.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Pasole
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./nahu-mambali.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./nahu-mambali.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Nahu Ma Mbali
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./pasapu-monca.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./pasapu-monca.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Pasapu Monca
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./malingi.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./malingi.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Malingi
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./ngahi-rawi-pahu.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./ngahi-rawi-pahu.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Nggahi Rawi Pahu
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./tambulate.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./tambulate.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Tambulate
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./janji-da-ule.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./janji-da-ule.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Janji Da Ule
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./amancawa.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./amancawa.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Amancawa
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./sodi-angi.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./sodi-angi.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Sodi Angi
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./putri-mambora.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./putri-mambora.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Putri Mambora
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./mori-kese.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./mori-kese.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> Mori Kese
                         </a>
                     </li>
                     <li class="content-divider border-b border-gray-700 last:border-b-0 py-2">
-                        <a href="./waa-ndampa.html" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
+                        <a href="./waa-ndampa.html" class="block text-lg text-white hover:text-green-400 transition duration-150 flex items-center">
                             <i class="fas fa-compact-disc mr-3 text-green-400"></i> La Yon - Waa Ndampa
                         </a>
                     </li>
@@ -202,8 +198,21 @@
     <div id="Footer-komponen"></div>
     <div id="BottomBar-komponen"></div>
 
-    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.11/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script>
+    // Firebase config (publik; sama seperti halaman lain) agar tombol logout berfungsi
+    var firebaseConfig = {
+      apiKey: "AIzaSyCxgwhRJeRailX_oDGp6XrqIAsD6wVilU8",
+      authDomain: "userbc-d8204.firebaseapp.com",
+      projectId: "userbc-d8204",
+      storageBucket: "userbc-d8204.appspot.com",
+      messagingSenderId: "941116930960",
+      appId: "1:941116930960:web:71d002aabbbedf45a21115",
+      measurementId: "G-JQ0SDKH6MT"
+    };
+    firebase.initializeApp(firebaseConfig);
+    </script>
 
     <script src="/Js/scripts.js"></script> 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js"></script>
@@ -234,57 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. AMBIL DATA DARI API LARAVEL (TANPA PROXY HEROKU)
-    // Kita langsung tembak ke API InfinityFree
-    fetch("https://backend-bimachord.vercel.app/api/songs")
-        .then(response => {
-            if (!response.ok) throw new Error('Network response was not ok');
-            return response.json();
-        })
-        .then(result => {
-            if (result.status === 'success') {
-                result.data.forEach(song => {
-                    const li = document.createElement('li');
-                    li.className = 'content-divider border-b border-gray-700 last:border-b-0 py-2';
-
-                    const targetURL = "lirik.html?slug=" + song.slug;
-
-                    li.innerHTML = `
-                        <a href="${targetURL}" class="block text-lg text-white hover:text-blue-400 transition duration-150 flex items-center">
-                            <i class="fas fa-compact-disc mr-3 text-green-400"></i> ${song.title}
-                        </a>
-                    `;
-
-                    const link = li.querySelector('a');
-                    link.addEventListener('click', function (e) {
-                        handleSongClick(e, targetURL);
-                    });
-
-                    songListUl.appendChild(li);
-                });
-                console.log("Bimachord: Sistem link otomatis aktif!");
-            }
-        })
-        .catch(error => {
-            console.error('Bimachord: API Laravel offline atau diblokir CORS.', error);
-        });
 });
-    /**
-     * 4. FUNGSI PENCARIAN
-     */
-    function searchFunction() {
-        const input = document.getElementById('myInput');
-        const filter = input.value.trim().toUpperCase();
-        const ulSearch = document.getElementById('myList'); 
-        
-        if (ulSearch) {
-            if (filter === '') {
-                ulSearch.style.display = 'none';
-            } else {
-                ulSearch.style.display = 'block';
-            }
-        }
-    }
 </script>
 </body>
 

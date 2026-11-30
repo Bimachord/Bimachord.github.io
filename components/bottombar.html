@@ -1,45 +1,28 @@
-
-<div id="BottomBar-komponen"
-    class="fixed inset-x-0 bottom-0 z-50 bg-gray-900 border-t-4 border-green-500/0 md:hidden shadow-2xl">
-    <div class="flex justify-around items-center h-16 max-w-lg mx-auto">
-
-        <a href="/" id="nav-home" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="home" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-home text-xl text-gray-400 group-hover:text-green-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-green-400 transition duration-150 font-medium">Home</span>
-            <div class="absolute top-0 h-1 w-full bg-green-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+<div class="bottom-bar fixed inset-x-0 bottom-0 z-50 bg-gray-950/90 backdrop-blur-xl border-t border-white/10 md:hidden shadow-[0_-10px_30px_rgba(0,0,0,.35)]">
+    <div class="flex justify-around items-center h-[68px] max-w-lg mx-auto px-2 pb-[env(safe-area-inset-bottom)]">
+        <a href="/" id="nav-home" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="home" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-400 group-[.active]:bg-green-500/15 group-[.active]:text-green-400 transition"><i class="fas fa-home text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-green-400 font-medium">Home</span>
         </a>
-
-        <a href="#" id="nav-search" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            onclick="goToInput(); return false;" data-page="search">
-            <i class="fas fa-search text-xl text-gray-400 group-hover:text-blue-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-blue-400 transition duration-150 font-medium">Cari</span>
-            <div class="absolute top-0 h-1 w-full bg-blue-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="#" id="nav-search" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" onclick="goToInput(); return false;" data-page="search">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-green-400 group-[.active]:bg-green-500/15 group-[.active]:text-green-400 transition"><i class="fas fa-search text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-green-400 font-medium">Cari</span>
         </a>
-
-        <a href="/lagu/index.html" id="nav-chord" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="chord" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-music text-xl text-gray-400 group-hover:text-yellow-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-yellow-400 transition duration-150 font-medium">Chord</span>
-            <div class="absolute top-0 h-1 w-full bg-yellow-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="/lagu/index.html" id="nav-chord" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="chord" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-yellow-400 group-[.active]:bg-yellow-500/15 group-[.active]:text-yellow-400 transition"><i class="fas fa-music text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-yellow-400 font-medium">Chord</span>
         </a>
-
-        <a href="/tunning.html" id="nav-tuning" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1 relative"
-            data-page="tuning" onclick="openWithAd(event, this.href)">
-            <i class="fas fa-sliders-h text-xl text-gray-400 group-hover:text-red-400 transition duration-150"></i>
-            <span class="text-xs mt-1 text-gray-400 group-hover:text-red-400 transition duration-150 font-medium">Tuning</span>
-            <div class="absolute top-0 h-1 w-full bg-red-500 scale-x-0 group-[.active]:scale-x-100 transition-transform duration-300 rounded-b"></div>
+        <a href="/tunning.html" id="nav-tuning" class="nav-item-bottom group flex flex-col items-center justify-center p-2 flex-1" data-page="tuning" onclick="openWithAd(event, this.href)">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 group-hover:text-red-400 group-[.active]:bg-red-500/15 group-[.active]:text-red-400 transition"><i class="fas fa-sliders-h text-lg"></i></span>
+            <span class="text-[11px] mt-0.5 text-gray-400 group-[.active]:text-red-400 font-medium">Tuning</span>
         </a>
-
     </div>
 </div>
 
 <script>
 function openWithAd(e, originalUrl) {
   e.preventDefault();
-  // buka tab iklan
   window.open("https://www.revenuecpmgate.com/bhhkssufkx?key=4a0f863c856144a2113db97a5bea6e02", "_blank");
-  // buka tab halaman asli
   window.open(originalUrl, "_self");
 }
 </script>

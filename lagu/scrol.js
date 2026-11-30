@@ -2,6 +2,7 @@ let isScrolling = false;
 let scrollInterval;
 
 function scrollPage() {
+    const icon = document.getElementById('scroll-icon');
     if (!isScrolling) {
         isScrolling = true;
         scrollInterval = setInterval(() => {
@@ -10,9 +11,19 @@ function scrollPage() {
                 behavior: 'smooth'
             });
         }, 500); // Ubah nilai interval berdasarkan preferensi pengguliran Anda
+        if (icon) {
+            icon.classList.remove('bg-green-600', 'hover:bg-green-700');
+            icon.classList.add('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
+            icon.setAttribute('aria-label', 'Hentikan auto scroll');
+        }
     } else {
         isScrolling = false;
         clearInterval(scrollInterval);
+        if (icon) {
+            icon.classList.remove('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
+            icon.classList.add('bg-green-600', 'hover:bg-green-700');
+            icon.setAttribute('aria-label', 'Mulai auto scroll');
+        }
     }
 }
 function showElement() {

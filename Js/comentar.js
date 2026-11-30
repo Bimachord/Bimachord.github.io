@@ -51,19 +51,28 @@ document.getElementById('comment-form').addEventListener('submit', function(even
 
    var user = firebase.auth().currentUser;
    if (user) {
+     var submitBtn = document.querySelector('#comment-form button[type="submit"]');
+     var originalText = submitBtn ? submitBtn.textContent : '';
+     if (submitBtn) {
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Mengirim...';
+     }
+
      var newCommentRef = commentsRef.push();
      newCommentRef.set({
-       username: user.email,
-       comment: comment,
-       timestamp: new Date().toISOString(),
-       likes: 0,
-       usersLiked: {},
-       replies: {}
+        username: user.email,
+        comment: comment,
+        timestamp: new Date().toISOString(),
+        likes: 0,
+        usersLiked: {},
+        replies: {}
      }).then(() => {
        document.getElementById('comment').value = '';
+       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalText; }
        fetchComments();
      }).catch((error) => {
        console.error('Error writing new message to Firebase Database', error);
+       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalText; }
      });
    } else {
      window.location.href = 'login.html';
@@ -197,39 +206,40 @@ function fetchReplies(commentId, isLoadMore = false) {
             const user = firebase.auth().currentUser;
             const liked = user && reply.usersLiked && reply.usersLiked[user.uid];
 
-            const replyElement = createSafeElement('div', 'flex mb-3 items-start'); 
+            const replyElement = createSafeElement('div', 'flex mb-3 items-start min-w-0'); 
             
             // Ikon Pengguna Balasan
             const avatar = document.createElement('div');
-            avatar.className = 'w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs text-blue-400 font-bold flex-shrink-0';
+            avatar.className = 'w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs text-green-400 font-bold flex-shrink-0';
             avatar.innerHTML = `<i class="fas fa-user-circle"></i>`;
             replyElement.appendChild(avatar);
 
             const content = document.createElement('div');
-            content.className = 'ml-3 p-3 bg-gray-700 rounded-xl flex-grow';
+            content.className = 'ml-3 p-3 bg-gray-700 rounded-xl flex-grow min-w-0';
 
             // Header Balasan
-            const header = createSafeElement('div', 'flex items-center justify-between mb-1');
-            const username = createSafeElement('strong', 'text-green-400 text-sm font-semibold mr-2', reply.username);
+            const header = createSafeElement('div', 'flex items-center justify-between mb-1 gap-2');
+            const username = createSafeElement('strong', 'text-green-400 text-sm font-semibold mr-2 min-w-0 break-words', reply.username);
             header.appendChild(username);
             
             const likeBtn = document.createElement('button');
-            const likedClass = liked ? 'text-blue-400' : 'text-gray-400 hover:text-blue-300';
+            const likedClass = liked ? 'text-green-400' : 'text-gray-400 hover:text-green-300';
             likeBtn.className = `text-xs ${likedClass} transition-colors duration-150`;
-            likeBtn.innerHTML = `<i class="fa fa-thumbs-up mr-1"></i> ${reply.likes || 0}`;
+            likeBtn.innerHTML = '<i class="fa fa-thumbs-up mr-1"></i>';
+            likeBtn.appendChild(document.createTextNode(' ' + (reply.likes || 0)));
             likeBtn.onclick = () => handleLike(reply.key, true, commentId);
             header.appendChild(likeBtn);
 
             // Konten Balasan
             content.appendChild(header);
-            content.appendChild(createSafeElement('p', 'text-gray-200 text-sm mt-0', reply.comment));
+            content.appendChild(createSafeElement('p', 'text-gray-200 text-sm mt-0 break-words', reply.comment));
 
             // Footer Mini Balasan (Waktu + Tombol Balas Jenjang)
             const miniFooter = createSafeElement('div', 'flex items-center space-x-3 mt-1');
             miniFooter.appendChild(createSafeElement('small', 'text-gray-400 text-xs', new Date(reply.timestamp).toLocaleString()));
             
             const nestedReplyBtn = document.createElement('button');
-            nestedReplyBtn.className = 'text-blue-400 text-xs font-semibold hover:text-blue-300 transition-colors';
+            nestedReplyBtn.className = 'text-green-400 text-xs font-semibold hover:text-green-300 transition-colors';
             nestedReplyBtn.textContent = 'Balas';
             nestedReplyBtn.onclick = () => {
                 document.getElementById(`replies-container-${commentId}`).classList.add('hidden');
@@ -248,7 +258,7 @@ function fetchReplies(commentId, isLoadMore = false) {
         if (totalReplies > currentLimit) {
             const remaining = totalReplies - currentLimit;
             const loadMoreBtn = document.createElement('button');
-            loadMoreBtn.className = 'text-blue-400 text-sm font-semibold hover:text-blue-300 transition-colors mt-2 p-2 rounded-md';
+            loadMoreBtn.className = 'text-green-400 text-sm font-semibold hover:text-green-300 transition-colors mt-2 p-2 rounded-md';
             loadMoreBtn.innerHTML = `<i class="fas fa-sync-alt mr-2"></i> Tampilkan ${Math.min(remaining, window.replyDisplayLimit)} balasan sebelumnya`; // Mengganti 'lainnya' menjadi 'sebelumnya'
             loadMoreBtn.onclick = () => loadMoreReplies(commentId);
             // Tombol Tampilkan Lebih Banyak harus diletakkan sebelum balasan jika urutan tertua di atas
@@ -266,15 +276,18 @@ function renderComment(comment) {
    const replyCount = comment.replies ? Object.keys(comment.replies).length : 0;
    
    // -- TAMPILAN KOMEN UTAMA --
-   const commentElement = createSafeElement('div', 'bg-gray-800 p-5 rounded-xl shadow-2xl mb-4 border border-gray-700 hover:border-blue-500 transition duration-300');
+   const commentElement = createSafeElement('div', 'bg-gray-800 p-5 rounded-xl shadow-2xl mb-4 border border-gray-700 hover:border-green-500 transition duration-300');
    commentElement.id = `comment-${comment.key}`;
 
    const body = createSafeElement('div', 'space-y-3'); 
    
-   // 1. Perbaikan Username + Icon: Menggunakan innerHTML
+   // 1. Username + Icon (teks di-render aman, bukan innerHTML)
    const usernameElement = document.createElement('h6');
    usernameElement.className = 'text-sm font-bold text-green-400 mb-1 flex items-center';
-   usernameElement.innerHTML = `<i class="fas fa-user-circle mr-2 text-blue-400"></i> ${comment.username}`;
+   const userIcon = document.createElement('i');
+   userIcon.className = 'fas fa-user-circle mr-2 text-green-400';
+   usernameElement.appendChild(userIcon);
+   usernameElement.appendChild(document.createTextNode(' ' + comment.username));
    body.appendChild(usernameElement);
    
    // Konten Komentar
@@ -295,9 +308,10 @@ function renderComment(comment) {
    
    // 1. Tombol Like
    const likeBtn = document.createElement('button');
-   const likeClass = liked ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600';
+   const likeClass = liked ? 'bg-green-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600';
    likeBtn.className = `flex items-center px-3 py-1 text-sm font-semibold rounded-full transition-colors duration-200 ${likeClass}`;
-   likeBtn.innerHTML = `<i class="fa fa-thumbs-up mr-2"></i> ${comment.likes || 0}`;
+   likeBtn.innerHTML = '<i class="fa fa-thumbs-up mr-2"></i>';
+   likeBtn.appendChild(document.createTextNode(' ' + (comment.likes || 0)));
    likeBtn.onclick = () => handleLike(comment.key, false);
 
    // 2. Tombol Reply
@@ -328,7 +342,7 @@ function renderComment(comment) {
    // Container balasan
    const repliesContainer = document.createElement('div');
    repliesContainer.id = `replies-container-${comment.key}`;
-   repliesContainer.className = 'mt-4 pl-4 border-l-4 border-blue-500 hidden';
+   repliesContainer.className = 'mt-4 pl-4 border-l-4 border-green-500 hidden';
    body.appendChild(repliesContainer);
 
    // Form balasan
@@ -340,7 +354,7 @@ function renderComment(comment) {
    const textareaDiv = createSafeElement('div', 'mb-2'); 
    const textarea = document.createElement('textarea');
    textarea.id = `reply-input-${comment.key}`;
-   textarea.className = 'w-full p-3 text-sm border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500'; 
+   textarea.className = 'w-full p-3 text-sm border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500'; 
    textarea.rows = 2;
    textarea.placeholder = 'Tulis balasan Anda di sini...'; 
    textareaDiv.appendChild(textarea);
@@ -381,7 +395,7 @@ function fetchComments() {
 
      if (allComments.length > displayCount) {
        readMoreBtn.style.display = 'block';
-       readMoreBtn.className = 'w-full bg-gray-700 text-blue-400 hover:bg-gray-600 p-3 rounded-xl font-semibold transition duration-200 mt-4';
+       readMoreBtn.className = 'w-full bg-gray-700 text-green-400 hover:bg-gray-600 p-3 rounded-xl font-semibold transition duration-200 mt-4';
        readMoreBtn.innerHTML = `<i class="fas fa-chevron-down mr-2"></i> Tampilkan ${allComments.length - displayCount} Komentar Lainnya`;
        window.remainingComments = allComments.slice(displayCount);
      } else {

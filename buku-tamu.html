@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <meta name="googlebot" content="index, follow">
-  <meta name="description"
-    content="Chord lagu bima lengkap dengan lirik dan kunci gitar. Belajar chord gitar dengan mudah di Bimachord!">
+  <meta name="description" content="Kirim request lagu Bima dan tinggalkan pesan di buku tamu Bimachord.">
 
   <link rel="apple-touch-icon" sizes="57x57" href="icon/apple-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="icon/apple-icon-60x60.png">
@@ -24,52 +23,46 @@
   <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
   <link rel="manifest" href="manifest.json">
   <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="msapplication-TileImage" content="ms-icon-144x144.png">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/icon/ms-icon-144x144.png">
+  <meta name="theme-color" content="#1a1a1a">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1050785283670276"
     crossorigin="anonymous"></script>
   <link rel="stylesheet" href="/Styles/styles.css">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
-  <title>Buku Tamu - Bimachord</title>
+  <title>Buku Tamu & Request Lagu - Bimachord</title>
+    <link rel="canonical" href="https://bimachord.github.io/buku-tamu.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body class="flex flex-col min-h-screen bg-gray-900 text-white font-sans">
 
-  <nav class="bg-blue-600 shadow-lg">
+  <nav class="sticky top-0 z-50 bg-gray-950/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
-        <a class="flex items-center space-x-2" href="/">
-          <img src="/assets/img2.png" alt="Logo" class="h-8 w-auto">
-          <span class="text-xl font-bold tracking-wide">Bimachord.com</span>
+        <a class="flex items-center space-x-3 group" href="/">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-green-500/15 ring-1 ring-green-400/30">
+            <img src="/assets/img2.png" alt="Logo Bimachord" class="h-6 w-auto">
+          </span>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Bima<span class="text-green-400">chord</span></span>
         </a>
 
         <div class="lg:hidden">
           <button id="navbar-toggle" type="button"
-            class="text-white hover:text-gray-200 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
-            <i class="fas fa-bars h-6 w-6"></i>
+            class="text-gray-200 hover:text-white p-2 rounded-xl hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-green-400/50" aria-label="Buka menu">
+            <i class="fas fa-bars text-lg"></i>
           </button>
         </div>
 
         <div class="hidden lg:block">
-          <div class="ml-10 flex items-baseline space-x-4">
-            <a href="/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
-            <a href="/tentang.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Tentang
-              Saya</a>
-            <a href="/lagu/"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">List
-              Lagu</a>
-            <a href="/buku-tamu.html"
-              class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Request
-              Lagu Hubungi Saya</a>
-
+          <div class="ml-10 flex items-center space-x-1">
+            <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Home</a>
+            <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Tentang</a>
+            <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Daftar Lagu</a>
+            <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl text-sm font-semibold transition">Request Lagu</a>
             <div id="logout-nav-item" style="display: none;">
-              <button
-                class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-full transition-colors duration-200"
-                onclick="handleLogout()" title="Keluar">
+              <button class="ml-2 bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2 px-3 rounded-xl ring-1 ring-red-400/30 transition" onclick="handleLogout()" title="Keluar">
                 <i class="fas fa-sign-out-alt"></i>
               </button>
             </div>
@@ -78,23 +71,14 @@
       </div>
     </div>
 
-    <div class="lg:hidden hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-        <a href="/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Home</a>
-        <a href="/tentang.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Tentang
-          Saya</a>
-        <a href="/lagu/"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">List
-          Lagu</a>
-        <a href="/buku-tamu.html"
-          class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Request
-          Lagu Hubungi Saya</a>
+    <div class="lg:hidden hidden border-t border-white/10 bg-gray-950/95" id="mobile-menu">
+      <div class="px-3 pt-3 pb-4 space-y-1">
+        <a href="/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Home</a>
+        <a href="/tentang.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Tentang</a>
+        <a href="/lagu/" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Daftar Lagu</a>
+        <a href="/buku-tamu.html" class="text-gray-200 hover:text-white hover:bg-white/5 block px-3 py-2.5 rounded-xl text-base font-medium transition">Request Lagu</a>
         <div id="logout-nav-item-mobile" style="display: none;">
-          <button
-            class="w-full text-left bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-md transition-colors duration-200 mt-2"
-            onclick="handleLogout()" title="Keluar">
+          <button class="w-full text-left bg-red-500/15 hover:bg-red-500/25 text-red-300 font-semibold py-2.5 px-3 rounded-xl ring-1 ring-red-400/30 transition mt-2" onclick="handleLogout()" title="Keluar">
             <i class="fas fa-sign-out-alt mr-2"></i>Keluar
           </button>
         </div>
@@ -131,8 +115,8 @@
       </div>
     </div>
 
-    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-blue-500/30 mb-8 space-y-4">
-      <h2 class="text-xl font-bold text-blue-400 border-b border-gray-700 pb-3">
+    <div class="bg-gray-800 p-6 rounded-xl shadow-2xl border border-green-500/30 mb-8 space-y-4">
+      <h2 class="text-xl font-bold text-green-400 border-b border-gray-700 pb-3">
         <i class="fas fa-info-circle mr-2"></i> Panduan Penggunaan
       </h2>
       <div class="protected-text space-y-2 text-sm text-gray-300">
@@ -142,7 +126,7 @@
           <li class="flex items-start">
             <span class="text-green-400 font-bold mr-2">1.</span>
             <span class="flex-1">Jika belum punya akun, silakan <a href="login.html"
-                class="text-blue-400 hover:text-blue-300 font-bold underline">klik daftar</a> terlebih dahulu.</span>
+                class="text-green-400 hover:text-green-300 font-bold underline">klik daftar</a> terlebih dahulu.</span>
           </li>
           <li class="flex items-start">
             <span class="text-green-400 font-bold mr-2">2.</span>
@@ -169,8 +153,8 @@
 
     <div class="paragraf protected-text text-center mt-6 p-5 bg-white border border-gray-300 rounded-xl shadow-lg mb-8">
       <p class="text-gray-900 text-sm md:text-base">Jadikan panduan kunci gitarmu jangan hanya di blog ini saja. Kami
-        menyadari blog ini sangat jauh dari kesempurnaan. <a href="tentang-kami.html"
-          class="text-blue-600 hover:text-blue-800 font-bold underline">Baca: Tentang Kami</a></p>
+        menyadari blog ini sangat jauh dari kesempurnaan. <a href="tentang.html"
+          class="text-green-600 hover:text-green-800 font-bold underline">Baca: Tentang Kami</a></p>
     </div>
 
     <div class="mt-5 mb-8">
@@ -183,7 +167,7 @@
             <label for="song-title" class="block text-sm font-medium text-gray-300">Judul Lagu, Artis, dan Pesan
               Anda</label>
             <textarea rows="4"
-              class="w-full p-3 text-gray-900 bg-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+              class="w-full p-3 text-gray-900 bg-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 resize-y"
               id="song-title" placeholder="Contoh: Lagu Rindu - Band X. Tolong buat chord yang mudah ya kak!..."
               required></textarea>
           </div>
@@ -196,7 +180,7 @@
     </div>
 
     <div class="mt-6 mb-8 flex flex-col">
-      <h5 class="text-xl font-bold text-center mb-4 text-blue-400">
+      <h5 class="text-xl font-bold text-center mb-4 text-green-400">
         <i class="fas fa-comments mr-2"></i> Riwayat Request Pengunjung
       </h5>
       <div class="h-96 overflow-y-auto border border-gray-700 rounded-xl shadow-inner bg-gray-800 p-4 space-y-3">
@@ -275,6 +259,13 @@
       }
     });
 
+    // Escape teks dari pengguna agar aman dari XSS
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
     // Load requests from Firebase and display them
     function loadRequests() {
       var requestsContainer = document.getElementById('requests-container');
@@ -288,11 +279,11 @@
           // Styling yang Lebih Interaktif untuk setiap item request
           requestElement.classList.add('p-3', 'bg-gray-700', 'rounded-lg', 'shadow', 'border-l-4', 'border-green-500/0', 'hover:border-green-500', 'hover:bg-gray-600', 'transition', 'duration-150', 'cursor-pointer');
 
-          // Menampilkan data
+          // Menampilkan data (teks sudah di-escape)
           requestElement.innerHTML = `
                         <p class="mb-1">
-                            <strong class="text-yellow-400 text-sm md:text-base"><i class="fas fa-user-circle mr-1"></i> ${request.username} :</strong> 
-                            <span class="text-gray-200">${request.title}</span>
+                            <strong class="text-yellow-400 text-sm md:text-base"><i class="fas fa-user-circle mr-1"></i> ${escapeHtml(request.username)} :</strong> 
+                            <span class="text-gray-200">${escapeHtml(request.title)}</span>
                         </p>
                         <p class="text-xs text-gray-400 mt-1 flex justify-between items-center">
                             <span><i class="far fa-clock mr-1"></i> ${new Date(request.timestamp).toLocaleString()}</span>
