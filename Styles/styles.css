@@ -13,13 +13,22 @@
   --shadow: 0 12px 40px rgba(0,0,0,.28);
 }
 html { scroll-behavior: smooth; }
+/* Skala tampilan global 80% (setara zoom browser 80%).
+   zoom pada body juga mengubah perilaku vh: 100vh jadi 80vh visual,
+   makanya container min-h-screen dikompensasi ke 125vh di bawah. */
 body { font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  zoom: 0.8;
+  min-height: 125vh;
   background:
     radial-gradient(1200px 500px at 50% -10%, rgba(34,197,94,.12), transparent 60%),
     radial-gradient(800px 400px at 90% 10%, rgba(74,222,128,.06), transparent 60%),
     var(--bg) !important;
   color: var(--text);
 }
+/* 125vh * 0.8 = 100vh secara visual, jadi tidak ada ruang kosong di bawah.
+   Berlaku untuk body maupun div dengan kelas Tailwind min-h-screen. */
+.min-h-screen { min-height: 125vh !important; }
+.h-screen { height: 125vh !important; }
 ::selection { background: rgba(74,222,128,.28); color: #fff; }
 /* cards / panels */
 .bg-gray-800 { background-color: var(--bg-card) !important; }
